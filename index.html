@@ -256,9 +256,9 @@
         .gallery{padding-top:34px}
         .sec-head{margin-bottom:30px}
         .sec-head p{font-size:.96rem}
-        /* hero compacta e proporcional */
-        .hero-grid{grid-template-columns:1fr;min-height:0}
-        .hero-media{order:-1;height:62svh;min-height:400px;max-height:600px}
+        /* hero mobile: texto primeiro (logo após o vídeo), carrossel depois */
+        .hero-grid{grid-template-columns:minmax(0,1fr);min-height:0}
+        .hero-media{min-width:0;height:62svh;min-height:400px;max-height:600px}
         .hero-media::after{background:linear-gradient(180deg,rgba(8,6,5,.45) 0%,rgba(8,6,5,0) 20%),linear-gradient(0deg,var(--bg) 0%,rgba(8,6,5,0) 24%)}
         .hero-media .slide img{object-position:center 18%}
         .hero-nav{width:40px;height:40px;font-size:1.1rem}
@@ -266,14 +266,14 @@
         .hero-nav.next{right:10px}
         .hero-dots{bottom:16px;top:auto}
         .hero-dots button{width:26px;height:22px;min-height:22px}
-        .hero-text{padding:26px 0 74px}
-        .hero-text .kicker{font-size:.76rem;letter-spacing:.28em;margin-bottom:8px}
-        .hero-text h1{font-size:2.05rem;line-height:1.12}
-        .hero-text p.lead{font-size:.99rem;line-height:1.65;margin:14px 0 2px}
-        .hero-actions{margin-top:18px;gap:10px}
-        .hero-actions .btn{padding:14px 22px}
-        .hero-meta{margin-top:20px;font-size:.68rem;letter-spacing:.16em}
-        .strip{margin-top:-52px}
+        .hero-text{min-width:0;max-width:100%;padding:30px 0 36px}
+        .hero-text .kicker{font-size:.76rem;letter-spacing:.24em;margin-bottom:8px}
+        .hero-text h1{font-size:clamp(1.8rem,8.4vw,2.05rem);line-height:1.12;overflow-wrap:break-word}
+        .hero-text p.lead{font-size:.99rem;line-height:1.65;margin:14px 0 2px;max-width:100%}
+        .hero-actions{margin-top:18px;gap:10px;max-width:100%}
+        .hero-actions .btn{padding:13px 15px;font-size:.7rem;letter-spacing:.14em}
+        .hero-meta{margin-top:20px;font-size:.68rem;letter-spacing:.14em;overflow-wrap:break-word}
+        .strip{margin-top:20px}
         .strip-grid{grid-template-columns:1fr}
         .strip-item{gap:13px;padding:17px 18px;border-right:none;border-bottom:1px solid var(--line-soft)}
         .strip-item:last-child{border-bottom:none}
