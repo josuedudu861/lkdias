@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://www.elikadiassobrancelhas.com.br/sitemap.xml
