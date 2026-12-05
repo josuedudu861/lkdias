@@ -62,16 +62,26 @@
       "currenciesAccepted": "BRL",
       "address": {
         "@type": "PostalAddress",
+        "streetAddress": "QR 503 Conjunto 08 Casa 02",
         "addressLocality": "Samambaia Sul",
         "addressRegion": "DF",
+        "postalCode": "72311-608",
         "addressCountry": "BR"
       },
-      "openingHoursSpecification": {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-        "opens": "08:00",
-        "closes": "19:00"
-      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday"],
+          "opens": "14:00",
+          "closes": "19:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+          "opens": "08:00",
+          "closes": "19:00"
+        }
+      ],
       "sameAs": [
         "https://www.instagram.com/elikadias.sobrancelhas"
       ],
@@ -300,6 +310,9 @@
       form.book .btn{grid-column:1/-1;width:100%;border:none}
       .book-alt{margin-top:14px;font-size:.88rem;color:var(--muted)}
       .book-alt a{color:var(--orange)}
+      .book-addr{border:1px solid var(--line-soft);background:var(--panel);padding:12px 14px;font-size:.92rem;color:var(--muted);line-height:1.6;margin-top:14px}
+      .book-addr b{color:#fff;font-weight:500}
+      .book-addr a{color:var(--orange);white-space:nowrap}
 
       /* agenda online (Google Sheets via Apps Script) */
       .agenda{display:grid;gap:14px}
@@ -804,7 +817,7 @@
         <div class="book-txt rv">
           <span class="kicker">agenda online</span>
           <h2>Escolha o serviço, o dia e o horário</h2>
-          <p>Atendimento de <strong style="color:var(--gold);font-weight:500">segunda a sábado, das 08h às 19h</strong>. Os horários ocupados aparecem bloqueados — é só tocar num horário livre. O horário é reservado na hora e fica confirmado quando a Elika confirmar o sinal de 50%.</p>
+          <p>Atendimento: <strong style="color:var(--gold);font-weight:500">Segunda 14h–19h · Terça a sábado 08h–19h</strong>. Os horários ocupados aparecem bloqueados — é só tocar num horário livre. O horário é reservado na hora e fica confirmado quando a Elika confirmar o sinal de 50%.</p>
 
           <div class="agenda" id="agendaBox">
             <div>
@@ -871,6 +884,7 @@
           </div>
 
           <p class="book-alt">Prefere ir direto? <a href="https://wa.me/5561982731582?text=Ol%C3%A1%2C%20Elika!%20Quero%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener">Chamar no WhatsApp →</a></p>
+          <div class="book-addr"><b>Estúdio:</b> QR 503 Conjunto 08 Casa 02 — Samambaia Sul, Brasília – DF · CEP 72311-608 &nbsp;<a href="https://www.google.com/maps/dir/?api=1&destination=QR%20503%20Conjunto%2008%20Casa%2002%2C%20Samambaia%20Sul%2C%20Bras%C3%ADlia%20-%20DF%2C%2072311-608" target="_blank" rel="noopener">Como chegar →</a></div>
         </div>
       </div>
     </section>
@@ -911,7 +925,11 @@
               </li>
               <li>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5Z"/></svg>
-                <span>Samambaia Sul — DF</span>
+                <span>QR 503 Conjunto 08 Casa 02<br />Samambaia Sul, Brasília – DF<br />CEP 72311-608<br /><a href="https://www.google.com/maps/dir/?api=1&destination=QR%20503%20Conjunto%2008%20Casa%2002%2C%20Samambaia%20Sul%2C%20Bras%C3%ADlia%20-%20DF%2C%2072311-608" target="_blank" rel="noopener">Como chegar →</a></span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 5h-2v6l5.2 3.1 1-1.6-4.2-2.5V7Z"/></svg>
+                <span>Segunda 14h–19h<br />Terça a sábado 08h–19h</span>
               </li>
               <li>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.9-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 4 4 2.4 7.1 2.3 8.4 2.2 8.8 2.2 12 2.2Zm0 3.6a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4Zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.4-10.4a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9Z"/></svg>
@@ -943,6 +961,7 @@
       var AGENDA_PIX = "elikadias2@gmail.com";
       var AGENDA_WA = "5561982731582";
       var AGENDA_HORAS = ["08:00","09:00","10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00","18:00"];
+      var AGENDA_HORAS_SEG = ["14:00","15:00","16:00","17:00","18:00"];
 
       (function(){
         var burger=document.getElementById('burger'), menu=document.getElementById('menu');
@@ -1028,12 +1047,19 @@
           agStatus.innerHTML='<span class="agenda-fallback" style="display:block"><p>Agenda online sendo ativada — por enquanto, agende pelo WhatsApp que a Elika confirma o seu horário por lá.</p><a class="btn btn-orange" href="https://wa.me/'+AGENDA_WA+'?text='+encodeURIComponent('Olá, Elika! Quero agendar: '+agServico.value)+'" target="_blank" rel="noopener">Agendar pelo WhatsApp</a></span>';
         }
 
+        function horasDoDia(){
+          var iso=agData.value;
+          if(!iso) return AGENDA_HORAS;
+          var d=new Date(iso+'T12:00:00');
+          return d.getDay()===1?AGENDA_HORAS_SEG:AGENDA_HORAS;
+        }
+
         function montarGrade(ocupados){
           agGrade.innerHTML='';
           horaSel=null;
           agCampos.hidden=true;
           agReservar.disabled=true;
-          AGENDA_HORAS.forEach(function(h){
+          horasDoDia().forEach(function(h){
             var b=document.createElement('button');
             b.type='button';
             b.className='slot';
@@ -1067,7 +1093,7 @@
           var d=new Date(iso+'T12:00:00');
           if(d.getDay()===0){
             agLegenda.hidden=true; agGrade.innerHTML=''; agCampos.hidden=true; agReservar.disabled=true;
-            agStatus.textContent='Domingo a Elika não atende. Escolha um dia de segunda a sábado, das 08h às 19h.';
+            agStatus.textContent='Domingo a Elika não atende. Horários: segunda 14h–19h · terça a sábado 08h–19h.';
             return;
           }
           agStatus.textContent='Consultando os horários de '+dataBR(iso)+'…';
