@@ -645,8 +645,16 @@
       .adm-login>p{color:var(--muted);line-height:1.65;margin:0 0 22px}
       .adm-login label{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:7px;font-weight:500}
       .adm-pass{display:grid;grid-template-columns:1fr auto;gap:10px}
-      .adm-pass input{width:100%;background:var(--bg2);border:1px solid var(--line-soft);color:#fff;padding:14px 15px;font-size:1rem;min-height:3.5rem;border-radius:0}
+      .adm-pass-field{position:relative;min-width:0}
+      .adm-pass input{width:100%;background:var(--bg2);border:1px solid var(--line-soft);color:#fff;padding:14px 3.7rem 14px 15px;font-size:1rem;min-height:3.5rem;border-radius:0}
       .adm-pass input:focus{outline:1px solid var(--orange);border-color:var(--orange)}
+      .adm-eye{position:absolute;top:50%;right:5px;transform:translateY(-50%);width:48px;height:48px;min-width:48px;min-height:48px;display:flex;align-items:center;justify-content:center;background:none;border:none;color:var(--gold);cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}
+      .adm-eye:hover{color:var(--orange)}
+      .adm-eye:focus-visible{outline:1px solid var(--orange);outline-offset:-1px}
+      .adm-eye svg{width:23px;height:23px;flex:none;display:block}
+      .adm-eye .ic-off{display:none}
+      .adm-eye[aria-pressed="true"] .ic-on{display:none}
+      .adm-eye[aria-pressed="true"] .ic-off{display:block}
       .adm-pass button,.adm-action,.adm-refresh,.adm-logout,.adm-filter{min-height:3.25rem}
       .adm-status{color:var(--muted);line-height:1.6;margin:16px 0 0;min-height:1.4em}
       .adm-status:empty{display:none}
@@ -1407,7 +1415,13 @@
           <form id="admForm" novalidate>
             <label for="admSenha">Senha</label>
             <div class="adm-pass">
-              <input id="admSenha" type="password" autocomplete="current-password" placeholder="Sua senha" />
+              <div class="adm-pass-field">
+                <input id="admSenha" type="password" autocomplete="current-password" placeholder="Sua senha" />
+                <button class="adm-eye" id="admEye" type="button" aria-label="Mostrar senha" aria-pressed="false" title="Mostrar senha">
+                  <svg class="ic-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 12S5.8 5.5 12 5.5 21.5 12 21.5 12 18.2 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3.2"/></svg>
+                  <svg class="ic-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4l16 16"/><path d="M10.6 6.1A9.4 9.4 0 0 1 12 6c6.2 0 9.5 6 9.5 6a17.6 17.6 0 0 1-3.3 3.9M6.6 8A16.9 16.9 0 0 0 2.5 12S5.8 18 12 18c1.2 0 2.3-.2 3.3-.6"/><path d="M9.9 9.9a3.2 3.2 0 0 0 4.2 4.2"/></svg>
+                </button>
+              </div>
               <button class="btn btn-orange" id="admEntrar" type="submit">Entrar</button>
             </div>
             <p class="adm-status" id="admLoginStatus" aria-live="polite"></p>
@@ -1509,7 +1523,7 @@
          estiver vazia, a agenda mostra o aviso de ativação com botão
          pro WhatsApp (nunca mostra grade falsa).
          ============================================================ */
-      var AGENDA_API_URL = "https://script.google.com/macros/s/AKfycbwUTxDMMvpYItcO_v7WQlITGSe0ymOt2_yfqJ6LHEqasRlp1MV_hbYrJ2C21x5y9up3Fw/exec";
+      var AGENDA_API_URL = "https://script.google.com/macros/s/AKfycbzSOI-Sr2YBDwZw1iugx5Qj6e5FJyKUaJZyL4iQSqTf_T-xOhGCgJEVuuTki6OoO-qxTw/exec";
       var AGENDA_PIX = "elikadias2@gmail.com";
       var AGENDA_WA = "5561982731582";
       var AGENDA_HORAS = ["08:00","09:00","10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00","18:00"];
@@ -2455,6 +2469,7 @@
         var panel=document.getElementById('admPanel');
         var form=document.getElementById('admForm');
         var senhaInput=document.getElementById('admSenha');
+        var eyeBtn=document.getElementById('admEye');
         var entrarBtn=document.getElementById('admEntrar');
         var loginStatus=document.getElementById('admLoginStatus');
         var panelStatus=document.getElementById('admStatus');
@@ -2664,12 +2679,31 @@
               refreshBtn.disabled=false;
             });
         }
+        function ocultarSenha(){
+          senhaInput.type='password';
+          if(eyeBtn){
+            eyeBtn.setAttribute('aria-pressed','false');
+            eyeBtn.setAttribute('aria-label','Mostrar senha');
+            eyeBtn.setAttribute('title','Mostrar senha');
+          }
+        }
+        if(eyeBtn){
+          eyeBtn.addEventListener('click',function(){
+            var mostrar=senhaInput.type==='password';
+            senhaInput.type=mostrar?'text':'password';
+            eyeBtn.setAttribute('aria-pressed',mostrar?'true':'false');
+            eyeBtn.setAttribute('aria-label',mostrar?'Ocultar senha':'Mostrar senha');
+            eyeBtn.setAttribute('title',mostrar?'Ocultar senha':'Mostrar senha');
+            senhaInput.focus();
+          });
+        }
         function sair(msg){
           senha='';
           reservas=[];
           cancelLine=null;
           busyLine=null;
           senhaInput.value='';
+          ocultarSenha();
           panel.hidden=true;
           loginView.hidden=false;
           list.innerHTML='';
