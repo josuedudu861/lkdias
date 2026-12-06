@@ -331,12 +331,13 @@
       .agenda-legend span{display:inline-flex;align-items:center;gap:7px}
       .agenda-legend i{width:14px;height:14px;display:inline-block;border:1px solid var(--line)}
       .agenda-legend .lg-free i{background:rgba(243,156,61,.14);border-color:var(--orange)}
-      .agenda-legend .lg-busy i{background:#2a2118;border-color:rgba(255,255,255,.14)}
+      .agenda-legend .lg-busy i{background:#ffcf1f;border-color:#d9a400}
       .slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
       .slot{min-height:3rem;padding:10px 4px;background:rgba(243,156,61,.08);border:1px solid var(--line);color:#fff;font-size:.95rem;font-weight:400;cursor:pointer;letter-spacing:.04em}
       .slot:hover{border-color:var(--gold)}
       .slot.sel{background:linear-gradient(180deg,var(--orange),var(--orange2));color:#1c1002;font-weight:600;border-color:var(--orange)}
-      .slot.busy{background:#221a12;border-color:rgba(255,255,255,.08);color:var(--muted2);cursor:not-allowed;text-decoration:line-through;opacity:.75}
+      .slot.busy{background:#ffcf1f;border-color:#d9a400;color:#241a00;font-weight:600;cursor:not-allowed;text-decoration:line-through}
+      .slot.busy:hover{border-color:#d9a400}
       .slot:disabled{cursor:not-allowed}
       .agenda-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
       .agenda .btn{width:100%;border:none}
@@ -464,6 +465,11 @@
       .bk-cal-grid button.sel{background:linear-gradient(180deg,var(--orange),var(--orange2));color:#1c1002;font-weight:600;border-color:var(--orange)}
       .bk-cal-grid button[disabled]{background:transparent;border-color:rgba(255,255,255,.05);color:var(--muted2);cursor:not-allowed;opacity:.55}
       .bk-cal-grid .blank{min-height:44px}
+      .bk-cal-grid button{position:relative}
+      .bk-cal-grid button.full{background:#ffcf1f;border-color:#d9a400;color:#241a00;font-weight:700;opacity:1}
+      .bk-cal-grid button.full:hover{border-color:#d9a400}
+      .bk-day-badge{display:block;font-size:.5rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;line-height:1.35}
+      .bk-day-dot{position:absolute;top:5px;right:5px;width:8px;height:8px;border-radius:50%;background:#ffcf1f;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
       .bk-chosen{color:var(--gold);font-size:.98rem;margin:16px 0 0;min-height:1.4em}
       .bk-chosen:empty{display:none}
       .bk-status{font-size:.95rem;color:var(--muted);line-height:1.6;margin:0 0 14px}
@@ -476,7 +482,8 @@
       .bk-slot{min-height:3rem;padding:10px 4px;background:rgba(243,156,61,.08);border:1px solid var(--line);color:#fff;font-size:.95rem;cursor:pointer;letter-spacing:.04em}
       .bk-slot:hover{border-color:var(--gold)}
       .bk-slot.sel{background:linear-gradient(180deg,var(--orange),var(--orange2));color:#1c1002;font-weight:600;border-color:var(--orange)}
-      .bk-slot.busy{background:#221a12;border-color:rgba(255,255,255,.08);color:var(--muted2);cursor:not-allowed;text-decoration:line-through;opacity:.75}
+      .bk-slot.busy{background:#ffcf1f;border-color:#d9a400;color:#241a00;font-weight:600;cursor:not-allowed;text-decoration:line-through}
+      .bk-slot.busy:hover{border-color:#d9a400}
       .bk-skel{min-height:3rem;background:linear-gradient(100deg,rgba(243,156,61,.06) 40%,rgba(243,156,61,.16) 50%,rgba(243,156,61,.06) 60%);background-size:200% 100%;animation:bkShimmer 1.2s linear infinite;border:1px solid rgba(243,156,61,.1)}
       @keyframes bkShimmer{to{background-position:-200% 0}}
       .bk-error{border:1px dashed var(--line);background:var(--panel);padding:18px;text-align:center;max-width:560px}
@@ -506,6 +513,9 @@
       .bk-pix p{margin:0 0 10px;color:var(--muted);font-size:.95rem;line-height:1.65}
       .bk-pix p b{color:#fff;font-weight:500}
       .bk-pix .btn-wa{width:100%;margin-top:6px}
+      .bk-alert{border:1px solid var(--gold);background:rgba(255,201,120,.1);padding:16px 18px;max-width:640px;margin:0 auto 16px;text-align:left}
+      .bk-alert p{margin:0;color:var(--text);font-size:.98rem;line-height:1.65}
+      .bk-alert p b{color:var(--gold);font-weight:600}
       .bk-panel[data-panel="5"] .bk-nav{max-width:640px;margin-left:auto;margin-right:auto}
       @media (prefers-reduced-motion:reduce){
         .bk-skel{animation:none}
@@ -1077,25 +1087,28 @@
                 <button class="btn btn-ghost bk-prev" type="button" data-prev="3">← Voltar</button>
                 <button class="btn btn-orange" id="bkReservar" type="button">Reservar horário</button>
               </div>
-              <p class="bk-fine">Ao reservar, o horário fica guardado pra você como “aguardando sinal”. A confirmação definitiva acontece quando a Elika confirmar o recebimento do Pix do sinal.</p>
+              <p class="bk-fine">Ao reservar, o horário fica guardado pra você como “aguardando sinal”. A confirmação definitiva só acontece depois que você pagar o sinal via Pix <b style="color:var(--gold)">e enviar o comprovante pelo WhatsApp</b>. Guarde o comprovante: você vai enviá-lo pelo WhatsApp para confirmar seu horário.</p>
             </section>
 
             <section class="bk-panel" data-panel="5" hidden aria-label="Etapa 5 — confirmação">
               <div class="bk-done">
                 <div class="bk-check" aria-hidden="true">✓</div>
-                <h2>Horário reservado!</h2>
+                <h2>Horário pré-reservado!</h2>
                 <p class="bk-lead" id="bkDoneResumo"></p>
+              </div>
+              <div class="bk-alert" role="note">
+                <p><b>Seu horário está pré-reservado!</b> Para confirmar, pague o sinal via Pix e <b>envie o comprovante no WhatsApp da Elika</b>. Sem o comprovante, o horário não é confirmado.</p>
               </div>
               <div class="bk-pix">
                 <h3>Agora é o sinal ✦</h3>
-                <p>Pra liberar a sua agenda, faça o Pix do sinal de <b id="bkPixValor"></b> pra chave abaixo (beneficiária: <b>Elika Dias</b>):</p>
+                <p>Faça o Pix do sinal de <b id="bkPixValor"></b> pra chave abaixo (beneficiária: <b>Elika Dias</b>):</p>
                 <div class="pix-row">
                   <span class="pix-key" id="bkPixChave">elikadias2@gmail.com</span>
                   <button class="btn btn-ghost" id="bkCopiar" type="button">Copiar</button>
                 </div>
                 <span class="copy-ok" id="bkCopiado" aria-live="polite"></span>
-                <p>Depois do Pix, toque no botão abaixo pra avisar a Elika — ela confere o pagamento e marca o seu horário como confirmado. <b>Seu horário fica confirmado quando a Elika confirmar o sinal.</b></p>
-                <a class="btn btn-orange btn-wa" id="bkAvisar" href="#" target="_blank" rel="noopener">Já fiz o Pix — avisar a Elika</a>
+                <p>Pagou? Toque no botão abaixo, <b>anexe a imagem do comprovante</b> na conversa e envie pra Elika. É o comprovante que confirma o seu horário — sem ele, a pré-reserva não vira agendamento confirmado.</p>
+                <a class="btn btn-orange btn-wa" id="bkAvisar" href="#" target="_blank" rel="noopener">Enviar comprovante do Pix</a>
               </div>
               <div class="bk-nav">
                 <button class="btn btn-ghost" id="bkAgain" type="button">Fazer outro agendamento</button>
@@ -1114,7 +1127,7 @@
               <div><dt>Horário</dt><dd id="bkSumHora">—</dd></div>
               <div><dt>Nome</dt><dd id="bkSumNome">—</dd></div>
             </dl>
-            <p class="bk-sum-note">A reserva fica como “aguardando sinal” e é confirmada quando a Elika confirmar o Pix de 50%. Estúdio: QR 503 Conjunto 08 Casa 02 — Samambaia Sul.</p>
+            <p class="bk-sum-note">A reserva fica como “aguardando sinal” e só é confirmada quando você paga o sinal via Pix e envia o comprovante pelo WhatsApp. Estúdio: QR 503 Conjunto 08 Casa 02 — Samambaia Sul.</p>
           </aside>
         </div>
       </div>
@@ -1188,7 +1201,7 @@
          estiver vazia, a agenda mostra o aviso de ativação com botão
          pro WhatsApp (nunca mostra grade falsa).
          ============================================================ */
-      var AGENDA_API_URL = "https://script.google.com/macros/s/AKfycbyqQn7HlCYP0HeohW8FK9ENIZvgnlijYL2WYU5n54MHZRbLw4JZBHffy0Rs4n4SAyow/exec";
+      var AGENDA_API_URL = "https://script.google.com/macros/s/AKfycbzYATry_Ix43w4PwazmddnHrBDoiejdsZkHAZqbAHus48P54rWfYvw3YRgfujXv4OysxQ/exec";
       var AGENDA_PIX = "elikadias2@gmail.com";
       var AGENDA_WA = "5561982731582";
       var AGENDA_HORAS = ["08:00","09:00","10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00","18:00"];
@@ -1569,6 +1582,8 @@
         var maxDia=new Date(hoje); maxDia.setDate(maxDia.getDate()+60);
         var view=new Date(hoje.getFullYear(),hoje.getMonth(),1);
         var state={step:1,service:null,date:null,hora:null,loadedDate:null};
+        var dayCache={};
+        var dayPending={};
         var opened=false;
 
         function brl(v){ return 'R$ '+Number(v).toFixed(2).replace('.',','); }
@@ -1608,7 +1623,7 @@
         }
         function updateReview(){
           if(state.service&&state.date&&state.hora){
-            reviewEl.innerHTML='Você está reservando: <b>'+esc(state.service.nome)+'</b> · <b>'+diaLongo(state.date)+'</b> às <b>'+state.hora+'</b>. Depois de reservar, é só fazer o Pix do sinal de <b>'+brl(state.service.sinal)+'</b> pra confirmar.';
+            reviewEl.innerHTML='Você está reservando: <b>'+esc(state.service.nome)+'</b> · <b>'+diaLongo(state.date)+'</b> às <b>'+state.hora+'</b>. Depois de reservar, pague o Pix do sinal de <b>'+brl(state.service.sinal)+'</b> e envie o comprovante no WhatsApp pra confirmar.';
           }else{
             reviewEl.textContent='';
           }
@@ -1677,15 +1692,21 @@
                 b.setAttribute('aria-label',diaLongo(iso)+(dt.getDay()===0?' — domingo, sem atendimento':' — indisponível'));
               }else{
                 b.setAttribute('aria-label',diaLongo(iso));
+                b.setAttribute('data-iso',iso);
                 if(iso===isoOf(hoje)) b.classList.add('today');
                 if(state.date===iso) b.classList.add('sel');
-                b.addEventListener('click',function(){
-                  state.date=iso; state.hora=null;
-                  renderCal(); updateSummary();
-                  chosenDay.textContent='Dia escolhido: '+diaLongo(iso);
-                  next2.disabled=false;
-                  setTimeout(function(){ goStep(3); loadSlots(); },240);
-                });
+                if(dayCache[iso]==='lotado'){
+                  marcarLotado(b,iso);
+                }else{
+                  if(dayCache[iso]==='parcial') marcarParcial(b,iso);
+                  b.addEventListener('click',function(){
+                    state.date=iso; state.hora=null;
+                    renderCal(); updateSummary();
+                    chosenDay.textContent='Dia escolhido: '+diaLongo(iso);
+                    next2.disabled=false;
+                    setTimeout(function(){ goStep(3); loadSlots(); },240);
+                  });
+                }
               }
               calGrid.appendChild(b);
             })(d);
@@ -1694,6 +1715,57 @@
           calNext.disabled=(y===maxDia.getFullYear()&&m===maxDia.getMonth());
           chosenDay.textContent=state.date?('Dia escolhido: '+diaLongo(state.date)):'';
           next2.disabled=!state.date;
+          if(opened) consultarDiasVisiveis();
+        }
+        /* ---------- disponibilidade dos dias: consulta automática ao abrir ---------- */
+        function horasDe(iso){ return parseISO(iso).getDay()===1?HORAS_SEG:HORAS; }
+        function marcarLotado(b,iso){
+          b.classList.add('full');
+          b.disabled=true;
+          b.setAttribute('aria-label',diaLongo(iso)+' — lotado, todos os horários ocupados');
+          var s=document.createElement('span');
+          s.className='bk-day-badge';
+          s.textContent='Lotado';
+          b.appendChild(s);
+        }
+        function marcarParcial(b,iso){
+          if(b.querySelector('.bk-day-dot')) return;
+          b.setAttribute('aria-label',diaLongo(iso)+' — alguns horários já ocupados');
+          var s=document.createElement('span');
+          s.className='bk-day-dot';
+          s.setAttribute('aria-hidden','true');
+          b.appendChild(s);
+        }
+        function aplicarStatusDia(iso){
+          var st=dayCache[iso];
+          if(!st||st==='livre'||st==='erro') return;
+          var b=calGrid.querySelector('button[data-iso="'+iso+'"]');
+          if(!b||b.disabled) return;
+          if(st==='lotado') marcarLotado(b,iso);
+          else if(st==='parcial') marcarParcial(b,iso);
+        }
+        function consultarDia(iso){
+          if(!API||dayCache[iso]||dayPending[iso]) return;
+          dayPending[iso]=true;
+          fetch(API+'?data='+encodeURIComponent(iso),{method:'GET'})
+            .then(function(r){ return r.json(); })
+            .then(function(res){
+              var lista=Array.isArray(res)?res:(res.ocupados||res.horarios||[]);
+              var ocupados=lista.map(function(x){
+                if(typeof x==='string') return x.slice(0,5);
+                return String(x.hora||x.horario||'').slice(0,5);
+              }).filter(function(x){ return /^\d{2}:\d{2}$/.test(x); });
+              var horas=horasDe(iso);
+              var n=ocupados.filter(function(h){ return horas.indexOf(h)>=0; }).length;
+              dayCache[iso]=n===0?'livre':(n>=horas.length?'lotado':'parcial');
+            })
+            .catch(function(){ dayCache[iso]='erro'; })
+            .then(function(){ delete dayPending[iso]; aplicarStatusDia(iso); });
+        }
+        function consultarDiasVisiveis(){
+          [].forEach.call(calGrid.querySelectorAll('button[data-iso]'),function(b){
+            consultarDia(b.getAttribute('data-iso'));
+          });
         }
         calPrev.addEventListener('click',function(){ view=new Date(view.getFullYear(),view.getMonth()-1,1); renderCal(); });
         calNext.addEventListener('click',function(){ view=new Date(view.getFullYear(),view.getMonth()+1,1); renderCal(); });
@@ -1813,10 +1885,10 @@
               }
               return;
             }
-            document.getElementById('bkDoneResumo').innerHTML='<b style="color:#fff">'+esc(svc.nome)+'</b> · <b style="color:#fff">'+diaLongo(payload.data)+'</b> às <b style="color:#fff">'+payload.hora+'</b>, reservado pra <b style="color:#fff">'+esc(nome)+'</b> como “aguardando sinal”.';
+            document.getElementById('bkDoneResumo').innerHTML='<b style="color:#fff">'+esc(svc.nome)+'</b> · <b style="color:#fff">'+diaLongo(payload.data)+'</b> às <b style="color:#fff">'+payload.hora+'</b>, pré-reservado pra <b style="color:#fff">'+esc(nome)+'</b> como “aguardando sinal”.';
             document.getElementById('bkPixValor').textContent=brl(payload.sinal);
             document.getElementById('bkPixChave').textContent=PIX;
-            var msg='Olá, Elika! Acabei de fazer o Pix do sinal de '+brl(payload.sinal)+' do meu agendamento.\nNome: '+nome+'\nServiço: '+svc.nome+'\nDia: '+dataBR(payload.data)+' às '+payload.hora+'\nPode confirmar meu horário, por favor?';
+            var msg='Oi, Elika! Acabei de pagar o sinal do meu agendamento.\nServiço: '+svc.nome+'\nDia: '+dataBR(payload.data)+' às '+payload.hora+'\nNome: '+nome+'\nSegue o comprovante 👇';
             document.getElementById('bkAvisar').href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
             state.loadedDate=null;
             goStep(5);
@@ -1864,6 +1936,7 @@
           if(state.step===5&&!servicoNome){ /* mantém a confirmação visível ao reabrir */ }
           page.hidden=false;
           opened=true;
+          consultarDiasVisiveis();
           document.body.style.overflow='hidden';
           if(window.location.hash!=='#agendar'){
             try{ history.pushState(null,'','#agendar'); }catch(e){}
