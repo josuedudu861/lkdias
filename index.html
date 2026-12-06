@@ -533,7 +533,116 @@
       .bk-alert{border:1px solid var(--gold);background:rgba(255,201,120,.1);padding:16px 18px;max-width:640px;margin:0 auto 16px;text-align:left}
       .bk-alert p{margin:0;color:var(--text);font-size:.98rem;line-height:1.65}
       .bk-alert p b{color:var(--gold);font-weight:600}
+      .bk-timer{border:1px solid var(--orange);background:rgba(243,156,61,.08);padding:16px 18px 18px;max-width:640px;margin:0 auto 16px;text-align:center}
+      .bk-timer[hidden]{display:none!important}
+      .bk-timer-label{margin:0;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:500}
+      .bk-timer-clock{margin:4px 0 0;font-family:var(--serif);font-size:2.6rem;font-weight:600;line-height:1.1;color:var(--gold);font-variant-numeric:tabular-nums}
+      .bk-timer-msg{margin:8px 0 0;color:#fff;font-size:1rem;font-weight:500;line-height:1.6}
+      .bk-timer-msg[hidden]{display:none!important}
+      .bk-timer.expired{border-color:#e0564b;background:rgba(224,86,75,.1)}
+      .bk-timer.expired .bk-timer-clock{color:#f28b82}
       .bk-panel[data-panel="5"] .bk-nav{max-width:640px;margin-left:auto;margin-right:auto}
+      .bk-help{display:flex;align-items:center;justify-content:center;gap:12px;min-height:3.75rem;padding:14px 18px;margin:0 0 22px;background:#1fae53;border:1px solid #35c768;color:#fff;text-decoration:none;text-align:center;box-shadow:0 10px 26px rgba(0,0,0,.28)}
+      .bk-help strong{font-size:1rem;letter-spacing:.04em;line-height:1.35}
+      .bk-help span{font-size:.88rem;line-height:1.35;color:#eafff1}
+      .bk-help svg{width:27px;height:27px;fill:#fff;flex:none}
+      .bk .btn{min-height:3.5rem;padding:16px 28px}
+      .bk-svc .bk-svc-action i{min-height:3.1rem}
+      .bk-cal-grid button{min-height:3.35rem}
+      .bk-day-tag{display:block;font-size:.52rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--gold);line-height:1.25;margin-top:1px}
+      .bk-cal-grid button.sel .bk-day-tag{color:#1c1002}
+      .bk-cal-grid button.full .bk-day-tag{color:#5c4300}
+      .bk-final-steps{list-style:none;counter-reset:passo;margin:16px 0 18px;padding:0;text-align:left;display:grid;gap:10px}
+      .bk-final-steps li{display:flex;gap:12px;align-items:flex-start;background:rgba(0,0,0,.22);border:1px solid rgba(255,201,120,.22);padding:12px 14px}
+      .bk-final-steps b{color:#fff;font-weight:600;display:block;line-height:1.4}
+      .bk-final-steps span{color:var(--muted);display:block;line-height:1.5;font-size:.92rem}
+      .bk-final-steps i{width:32px;height:32px;flex:none;border-radius:50%;background:linear-gradient(180deg,var(--orange),var(--orange2));color:#1c1002;font-style:normal;font-weight:700;display:flex;align-items:center;justify-content:center}
+      /* ---------- Área da Elika (administradora) ---------- */
+      .adm{position:fixed;inset:0;z-index:300;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+      .adm[hidden],.adm section[hidden]{display:none!important}
+      .adm-head{position:sticky;top:0;z-index:5;background:rgba(8,6,5,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+      .adm-head-in{display:flex;align-items:center;gap:18px;padding:14px 0;flex-wrap:wrap}
+      .adm-back{background:none;border:1px solid var(--line);color:var(--gold);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;padding:12px 15px;cursor:pointer;min-height:3rem}
+      .adm-back:hover{border-color:var(--orange);color:var(--orange)}
+      .adm-head-txt p{margin:0;font-family:var(--serif);font-size:1.45rem;font-weight:600;color:#fff;line-height:1.1}
+      .adm-head-txt p em{font-style:normal;color:var(--orange)}
+      .adm-head-txt span{display:block;margin-top:3px;font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+      .adm-body{padding:28px 0 72px}
+      .adm-login{max-width:540px;margin:4vh auto 0;background:var(--panel);border:1px solid var(--line);padding:30px}
+      .adm-kicker{margin:0 0 8px;font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;color:var(--orange);font-weight:600}
+      .adm-login h2,.adm-panel-head h2{font-family:var(--serif);font-size:clamp(1.7rem,4vw,2.15rem);font-weight:500;color:#fff;line-height:1.15;margin:0 0 10px}
+      .adm-login>p{color:var(--muted);line-height:1.65;margin:0 0 22px}
+      .adm-login label{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:7px;font-weight:500}
+      .adm-pass{display:grid;grid-template-columns:1fr auto;gap:10px}
+      .adm-pass input{width:100%;background:var(--bg2);border:1px solid var(--line-soft);color:#fff;padding:14px 15px;font-size:1rem;min-height:3.5rem;border-radius:0}
+      .adm-pass input:focus{outline:1px solid var(--orange);border-color:var(--orange)}
+      .adm-pass button,.adm-action,.adm-refresh,.adm-logout,.adm-filter{min-height:3.25rem}
+      .adm-status{color:var(--muted);line-height:1.6;margin:16px 0 0;min-height:1.4em}
+      .adm-status:empty{display:none}
+      .adm-status.err{color:#f0a35e}
+      .adm-status.ok{color:#8ee6ae}
+      .adm-panel-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:18px}
+      .adm-panel-head p{color:var(--muted);margin:0;line-height:1.55}
+      .adm-head-actions{display:flex;gap:9px;flex-wrap:wrap}
+      .adm-refresh,.adm-logout{background:none;border:1px solid var(--line);color:var(--gold);padding:12px 16px;cursor:pointer;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+      .adm-refresh:hover,.adm-logout:hover{border-color:var(--orange);color:var(--orange)}
+      .adm-filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+      .adm-filter{background:var(--panel);border:1px solid var(--line-soft);color:var(--muted);padding:11px 15px;cursor:pointer;font-size:.82rem;font-weight:500}
+      .adm-filter.on{background:linear-gradient(180deg,var(--orange),var(--orange2));border-color:var(--orange);color:#1c1002;font-weight:700}
+      .adm-list{display:grid;gap:14px}
+      .adm-card{background:var(--panel);border:1px solid var(--line-soft);padding:20px}
+      .adm-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;border-bottom:1px dashed rgba(255,255,255,.12);padding-bottom:13px;margin-bottom:14px}
+      .adm-date{font-family:var(--serif);font-size:1.45rem;font-weight:600;color:#fff;line-height:1.1;margin:0;text-transform:capitalize}
+      .adm-time{color:var(--gold);font-size:1rem;margin:3px 0 0;font-weight:500}
+      .adm-badge{flex:none;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;padding:7px 9px;line-height:1.25;text-align:center}
+      .adm-badge.wait{background:#ffcf1f;color:#241a00}
+      .adm-badge.paid{background:#22b358;color:#fff}
+      .adm-badge.cancel{background:#3a332c;color:#cbbfab;border:1px solid rgba(255,255,255,.12)}
+      .adm-badge.other{background:rgba(243,156,61,.14);color:var(--gold);border:1px solid var(--line)}
+      .adm-service{font-family:var(--serif);font-size:1.28rem;font-weight:600;color:#fff;line-height:1.3;margin:0 0 13px}
+      .adm-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+      .adm-meta p{margin:0;min-width:0}
+      .adm-meta span{display:block;font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted2);margin-bottom:3px;font-weight:600}
+      .adm-meta strong{color:#fff;font-weight:500;line-height:1.45;overflow-wrap:anywhere}
+      .adm-meta a{color:var(--gold);font-weight:500;text-decoration:none;overflow-wrap:anywhere}
+      .adm-meta a:hover{color:var(--orange)}
+      .adm-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}
+      .adm-action{border:1px solid transparent;padding:13px 18px;cursor:pointer;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;flex:1}
+      .adm-action.confirm{background:#22b358;color:#fff}
+      .adm-action.confirm:hover{background:#1fae53}
+      .adm-action.cancel{background:none;border-color:rgba(224,86,75,.65);color:#f28b82;flex:0 1 auto}
+      .adm-action.cancel:hover{border-color:#e0564b;color:#ffb0a8}
+      .adm-action[disabled]{opacity:.5;cursor:wait}
+      .adm-danger{margin-top:15px;border:1px solid rgba(224,86,75,.65);background:rgba(224,86,75,.09);padding:15px}
+      .adm-danger p{margin:0 0 12px;color:#fff;line-height:1.55}
+      .adm-danger .adm-actions{margin-top:0}
+      .adm-danger .yes{background:#e0564b;color:#fff}
+      .adm-danger .no{background:none;border-color:var(--line);color:var(--gold)}
+      .adm-empty{border:1px dashed var(--line);background:var(--panel);padding:30px 22px;text-align:center}
+      .adm-empty h3{font-family:var(--serif);font-size:1.45rem;color:#fff;margin:0 0 7px;font-weight:600}
+      .adm-empty p{color:var(--muted);margin:0;line-height:1.6}
+      .adm-skel{min-height:118px;border:1px solid rgba(243,156,61,.12);background:linear-gradient(100deg,rgba(243,156,61,.05) 40%,rgba(243,156,61,.14) 50%,rgba(243,156,61,.05) 60%);background-size:200% 100%;animation:bkShimmer 1.2s linear infinite}
+      @media (max-width:700px){
+        .bk-help{align-items:flex-start;text-align:left;justify-content:flex-start}
+        .bk-help span{display:block;margin-top:2px}
+        .adm-head-in{gap:11px;padding:11px 0}
+        .adm-head-txt p{font-size:1.22rem}
+        .adm-body{padding-top:20px}
+        .adm-login{padding:23px 19px;margin-top:1vh}
+        .adm-pass{grid-template-columns:1fr}
+        .adm-pass button{width:100%}
+        .adm-panel-head{align-items:flex-start;flex-direction:column}
+        .adm-head-actions{width:100%}
+        .adm-head-actions button{flex:1}
+        .adm-filters{display:grid;grid-template-columns:1fr}
+        .adm-filter{width:100%}
+        .adm-card{padding:17px 15px}
+        .adm-card-top{flex-direction:column}
+        .adm-badge{align-self:flex-start}
+        .adm-meta{grid-template-columns:1fr}
+        .adm-actions{flex-direction:column}
+        .adm-action,.adm-action.cancel{width:100%;flex:none}
+      }
       @media (prefers-reduced-motion:reduce){
         .bk-skel{animation:none}
         .bk-spin{animation-duration:1.8s}
@@ -1036,15 +1145,19 @@
         <ol class="bk-progress" id="bkProgress" aria-label="Etapas do agendamento">
           <li data-p="1" class="cur"><i>1</i><span>Serviço</span></li>
           <li data-p="2"><i>2</i><span>Dia</span></li>
-          <li data-p="3"><i>3</i><span>Horário</span></li>
+          <li data-p="3"><i>3</i><span>Hora</span></li>
           <li data-p="4"><i>4</i><span>Seus dados</span></li>
-          <li data-p="5"><i>5</i><span>Confirmação</span></li>
+          <li data-p="5"><i>5</i><span>Pagar sinal</span></li>
         </ol>
+        <a class="bk-help" href="https://wa.me/5561982731582?text=Ol%C3%A1%2C%20Elika!%20Quero%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.8l.5-.6c.1-.2.1-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.5-.3Z"/></svg>
+          <span><strong>Prefere agendar pelo WhatsApp? Toque aqui</strong><span>Se ficar difícil, a Elika te ajuda por lá.</span></span>
+        </a>
         <div class="bk-layout">
           <main class="bk-main">
             <section class="bk-panel" data-panel="1" aria-label="Etapa 1 — escolha o serviço">
-              <h2>Escolha o serviço</h2>
-              <p class="bk-lead">Quer fazer mais de um procedimento? Toque em <b style="color:var(--gold)">+ Adicionar</b> em cada um — eles ficam juntos numa reserva só, no mesmo dia e horário de início. Toque de novo pra remover. O sinal de 50% é calculado sobre o total e pago no Pix só depois de reservar.</p>
+              <h2>1. Escolha o serviço</h2>
+              <p class="bk-lead">Toque nos serviços que você quer fazer. Pode escolher mais de um: eles ficam juntos, na mesma reserva. <b style="color:var(--gold)">Sinal = uma entrada de 50% pra garantir o seu horário.</b> Você paga esse sinal só no final, pelo Pix.</p>
               <div class="bk-svcs" id="bkSvcs"></div>
               <div class="bk-selbar" id="bkSelBar" hidden aria-live="polite">
                 <p class="bk-selbar-head" id="bkSelCount"></p>
@@ -1053,7 +1166,7 @@
                   <span>Preço total: <b id="bkSelTotal"></b></span>
                   <span class="sig">Sinal total (50%): <b id="bkSelSinal"></b></span>
                 </div>
-                <p class="bk-selbar-hint">Tudo junto numa reserva só: um dia e um horário de início para todos os procedimentos.</p>
+                <p class="bk-selbar-hint">Tudo fica na mesma reserva e no mesmo dia. O sinal é um Pix só, com o valor total.</p>
               </div>
               <div class="bk-eval" id="bkEval" hidden>
                 <p class="bk-eval-t">Preço mediante avaliação</p>
@@ -1067,8 +1180,8 @@
             </section>
 
             <section class="bk-panel" data-panel="2" hidden aria-label="Etapa 2 — escolha o dia">
-              <h2>Escolha o dia</h2>
-              <p class="bk-lead">Atendimento de segunda a sábado — segunda a partir das 14h. Domingo a Elika não atende.</p>
+              <h2>2. Escolha o dia</h2>
+              <p class="bk-lead">Atendo de segunda a sábado. Na segunda, começo às 14h. Domingo não atendo.</p>
               <div class="bk-cal">
                 <div class="bk-cal-head">
                   <button type="button" id="bkCalPrev" aria-label="Mês anterior">‹</button>
@@ -1086,7 +1199,7 @@
             </section>
 
             <section class="bk-panel" data-panel="3" hidden aria-label="Etapa 3 — escolha o horário">
-              <h2>Escolha o horário</h2>
+              <h2>3. Escolha a hora</h2>
               <p class="bk-lead" id="bkTimeLead">Primeiro escolha um dia pra ver os horários.</p>
               <p class="bk-status" id="bkStatus" aria-live="polite"></p>
               <div class="agenda-legend bk-legend" id="bkLegend" hidden>
@@ -1105,8 +1218,8 @@
             </section>
 
             <section class="bk-panel" data-panel="4" hidden aria-label="Etapa 4 — seus dados">
-              <h2>Seus dados</h2>
-              <p class="bk-lead">Só falta isso: a Elika usa seu nome e seu WhatsApp pra confirmar o horário com você.</p>
+              <h2>4. Seu nome e WhatsApp</h2>
+              <p class="bk-lead">Escreva seu nome e o número do seu WhatsApp. É por ele que a Elika confirma o horário com você.</p>
               <div class="bk-fields">
                 <div>
                   <label for="bkNome">Seu nome</label>
@@ -1123,20 +1236,30 @@
                 <button class="btn btn-ghost bk-prev" type="button" data-prev="3">← Voltar</button>
                 <button class="btn btn-orange" id="bkReservar" type="button">Reservar horário</button>
               </div>
-              <p class="bk-fine">Ao reservar, o horário fica guardado pra você como “aguardando sinal”. A confirmação definitiva só acontece depois que você pagar o sinal via Pix <b style="color:var(--gold)">e enviar o comprovante pelo WhatsApp</b>. Guarde o comprovante: você vai enviá-lo pelo WhatsApp para confirmar seu horário.</p>
+              <p class="bk-fine">Depois de reservar, você tem <b style="color:var(--gold)">10 minutos</b> para pagar o sinal no Pix e mandar o comprovante no WhatsApp. Se passar esse tempo, a reserva é cancelada e o horário fica livre para outra pessoa.</p>
             </section>
 
             <section class="bk-panel" data-panel="5" hidden aria-label="Etapa 5 — confirmação">
               <div class="bk-done">
                 <div class="bk-check" aria-hidden="true">✓</div>
-                <h2>Horário pré-reservado!</h2>
+                <h2>5. Pague o sinal</h2>
                 <p class="bk-lead" id="bkDoneResumo"></p>
               </div>
               <div class="bk-alert" role="note">
-                <p><b>Seu horário está pré-reservado!</b> Para confirmar, pague o sinal via Pix e <b>envie o comprovante no WhatsApp da Elika</b>. Sem o comprovante, o horário não é confirmado.</p>
+                <p><b>Você tem 10 minutos</b> para pagar o Pix e enviar o comprovante. Se passar esse tempo, a reserva é cancelada e o horário fica livre para outra pessoa.</p>
+              </div>
+              <div class="bk-timer" id="bkTimer" hidden>
+                <p class="bk-timer-label" id="bkTimerLabel">Tempo restante pra pagar o Pix e enviar o comprovante</p>
+                <p class="bk-timer-clock" id="bkTimerClock" role="timer" aria-label="Tempo restante para pagar o Pix e enviar o comprovante">10:00</p>
+                <p class="bk-timer-msg" id="bkTimerMsg" hidden>O prazo de 10 minutos acabou. Se você não enviou o comprovante, a reserva foi cancelada automaticamente pelo sistema e o horário voltou a ficar livre — faça uma nova reserva pra garantir o seu horário.</p>
               </div>
               <div class="bk-pix">
-                <h3>Agora é o sinal ✦</h3>
+                <h3>Confirme em 3 passos</h3>
+                <ol class="bk-final-steps">
+                  <li><i>1</i><div><b>1. Pague o Pix</b><span>Use a chave que está logo abaixo.</span></div></li>
+                  <li><i>2</i><div><b>2. Envie o comprovante</b><span>Toque no botão laranja e mande a foto do comprovante no WhatsApp.</span></div></li>
+                  <li><i>3</i><div><b>3. Pronto</b><span>Quando a Elika conferir o comprovante, seu horário fica confirmado.</span></div></li>
+                </ol>
                 <p>Faça o Pix do sinal de <b id="bkPixValor"></b> pra chave abaixo (beneficiária: <b>Elika Dias</b>):</p>
                 <div class="pix-row">
                   <span class="pix-key" id="bkPixChave">elikadias2@gmail.com</span>
@@ -1166,6 +1289,60 @@
             <p class="bk-sum-note">A reserva fica como 'aguardando sinal' e só é confirmada quando você paga o sinal via Pix e envia o comprovante pelo WhatsApp.</p>
           </aside>
         </div>
+      </div>
+    </div>
+
+
+    <!-- ÁREA DA ELIKA — administradora da agenda -->
+    <div class="adm" id="adminPage" hidden role="dialog" aria-modal="true" aria-label="Área da Elika — administradora da agenda">
+      <div class="adm-head">
+        <div class="wrap adm-head-in">
+          <button class="adm-back" id="admBack" type="button">← Voltar ao site</button>
+          <div class="adm-head-txt">
+            <p>Área da <em>Elika</em></p>
+            <span>Agenda e sinais</span>
+          </div>
+        </div>
+      </div>
+      <div class="wrap adm-body">
+        <section class="adm-login" id="admLogin" aria-label="Acesso da Elika">
+          <p class="adm-kicker">Acesso restrito</p>
+          <h2>Entrar na área da Elika</h2>
+          <p>Digite sua senha para ver as reservas, confirmar quem pagou o sinal e cancelar reservas quando precisar.</p>
+          <form id="admForm" novalidate>
+            <label for="admSenha">Senha</label>
+            <div class="adm-pass">
+              <input id="admSenha" type="password" autocomplete="current-password" placeholder="Sua senha" />
+              <button class="btn btn-orange" id="admEntrar" type="submit">Entrar</button>
+            </div>
+            <p class="adm-status" id="admLoginStatus" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section id="admPanel" hidden aria-label="Painel de reservas da Elika">
+          <div class="adm-panel-head">
+            <div>
+              <p class="adm-kicker">Painel da agenda</p>
+              <h2>Reservas</h2>
+              <p id="admResumo">Veja quem está aguardando e confirme o sinal assim que o Pix chegar.</p>
+            </div>
+            <div class="adm-head-actions">
+              <button class="adm-refresh" id="admRefresh" type="button">Atualizar</button>
+              <button class="adm-logout" id="admLogout" type="button">Sair</button>
+            </div>
+          </div>
+          <div class="adm-filters" role="group" aria-label="Filtrar reservas">
+            <button class="adm-filter on" type="button" data-adm-filter="pendentes" aria-pressed="true">Aguardando sinal</button>
+            <button class="adm-filter" type="button" data-adm-filter="confirmadas" aria-pressed="false">Confirmadas</button>
+            <button class="adm-filter" type="button" data-adm-filter="todas" aria-pressed="false">Todas</button>
+          </div>
+          <p class="adm-status" id="admStatus" aria-live="polite"></p>
+          <div class="adm-list" id="admList"></div>
+          <div class="adm-empty" id="admEmpty" hidden>
+            <h3>Nenhuma reserva por aqui</h3>
+            <p id="admEmptyText">Não há reservas neste filtro agora.</p>
+          </div>
+        </section>
       </div>
     </div>
 
@@ -1220,7 +1397,7 @@
         </div>
         <div class="foot-bottom">
           <span>© 2026 Elika Dias — Sobrancelhas &amp; Estética • Samambaia Sul</span>
-          <span><a href="#inicio">Início</a> &nbsp;•&nbsp; <a href="#servicos">Serviços</a> &nbsp;•&nbsp; <a href="#agendar" class="js-agendar">Agendar</a></span>
+          <span><a href="#inicio">Início</a> &nbsp;•&nbsp; <a href="#servicos">Serviços</a> &nbsp;•&nbsp; <a href="#agendar" class="js-agendar">Agendar</a> &nbsp;•&nbsp; <a href="#admin" id="adminOpenLink">Área da Elika</a></span>
         </div>
       </div>
     </footer>
@@ -1237,7 +1414,7 @@
          estiver vazia, a agenda mostra o aviso de ativação com botão
          pro WhatsApp (nunca mostra grade falsa).
          ============================================================ */
-      var AGENDA_API_URL = "https://script.google.com/macros/s/AKfycbzYATry_Ix43w4PwazmddnHrBDoiejdsZkHAZqbAHus48P54rWfYvw3YRgfujXv4OysxQ/exec";
+      var AGENDA_API_URL = "https://script.google.com/macros/s/AKfycbwUTxDMMvpYItcO_v7WQlITGSe0ymOt2_yfqJ6LHEqasRlp1MV_hbYrJ2C21x5y9up3Fw/exec";
       var AGENDA_PIX = "elikadias2@gmail.com";
       var AGENDA_WA = "5561982731582";
       var AGENDA_HORAS = ["08:00","09:00","10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00","18:00"];
@@ -1677,7 +1854,7 @@
         function updateReview(){
           if(state.services.length&&state.date&&state.hora){
             var t=totals();
-            reviewEl.innerHTML='Você está reservando: <b>'+esc(servicosTexto())+'</b> ('+t.qtd+(t.qtd>1?' procedimentos juntos':' procedimento')+', total de <b>'+brl(t.preco)+'</b>) · <b>'+diaLongo(state.date)+'</b> às <b>'+state.hora+'</b>. Depois de reservar, pague o Pix do sinal total de <b>'+brl(t.sinal)+'</b> e envie o comprovante no WhatsApp pra confirmar.';
+            reviewEl.innerHTML='Sua reserva: <b>'+esc(servicosTexto())+'</b> · <b>'+diaLongo(state.date)+'</b> às <b>'+state.hora+'</b>. Total: <b>'+brl(t.preco)+'</b>. Depois de reservar, pague o sinal de <b>'+brl(t.sinal)+'</b> no Pix e mande o comprovante no WhatsApp.';
           }else{
             reviewEl.textContent='';
           }
@@ -1766,6 +1943,7 @@
           calGrid.innerHTML='';
           var offset=(new Date(y,m,1).getDay()+6)%7;
           var dias=new Date(y,m+1,0).getDate();
+          var amanhaIso=isoOf(new Date(hoje.getFullYear(),hoje.getMonth(),hoje.getDate()+1));
           for(var i=0;i<offset;i++){
             var sp=document.createElement('span'); sp.className='blank'; calGrid.appendChild(sp);
           }
@@ -1777,6 +1955,12 @@
               b.type='button';
               b.textContent=String(dia);
               var fora=dt<hoje||dt>maxDia||dt.getDay()===0;
+              if(!fora&&(iso===isoOf(hoje)||iso===amanhaIso)){
+                var relTag=document.createElement('span');
+                relTag.className='bk-day-tag';
+                relTag.textContent=iso===isoOf(hoje)?'Hoje':'Amanhã';
+                b.appendChild(relTag);
+              }
               if(fora){
                 b.disabled=true;
                 b.setAttribute('aria-label',diaLongo(iso)+(dt.getDay()===0?' — domingo, sem atendimento':' — indisponível'));
@@ -1883,7 +2067,7 @@
           next3.disabled=true;
           timeError.hidden=true;
           legendEl.hidden=true;
-          timeLead.textContent='Horários de '+diaLongo(state.date)+' — toque num horário livre pra reservar:';
+          timeLead.textContent='Estes são os horários de '+diaLongo(state.date)+'. Toque em um horário livre:';
           if(!API){
             showTimeError('A agenda online está sendo ativada. Por enquanto, agende pelo WhatsApp que a Elika confirma o seu horário por lá.');
             return;
@@ -1900,7 +2084,7 @@
               }).filter(function(x){ return /^\d{2}:\d{2}$/.test(x); });
               state.loadedDate=state.date;
               renderSlots(ocupados);
-              statusEl.textContent=ocupados.length?('Horários de '+dataBR(state.date)+' — os riscados já estão ocupados:'):'Todos os horários deste dia estão livres — toque pra escolher:';
+              statusEl.textContent=ocupados.length?('Os horários riscados já estão ocupados.'):'Boa notícia: todos os horários deste dia estão livres.';
             })
             .catch(function(){
               showTimeError('Não consegui consultar a agenda agora. Confira sua conexão e tente de novo — ou agende pelo WhatsApp, que a Elika confirma por lá.');
@@ -1983,6 +2167,7 @@
             var msg='Oi, Elika! Acabei de pagar o sinal do meu agendamento.\nServiços:\n'+listaMsg+'\nTotal: '+brl(t.preco)+'\nSinal total (50%): '+brl(t.sinal)+'\nDia: '+dataBR(payload.data)+' às '+payload.hora+'\nNome: '+nome+'\nSegue o comprovante 👇';
             document.getElementById('bkAvisar').href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
             state.loadedDate=null;
+            startPixTimer();
             goStep(5);
           })
           .catch(function(){
@@ -1991,6 +2176,41 @@
             formStatus.textContent='A reserva não foi registrada agora. Tente de novo em instantes ou agende pelo WhatsApp.';
           });
         });
+
+        /* ---------- etapa 5: contador de 10 minutos do Pix ---------- */
+        var timerBox=document.getElementById('bkTimer');
+        var timerClock=document.getElementById('bkTimerClock');
+        var timerLabel=document.getElementById('bkTimerLabel');
+        var timerMsg=document.getElementById('bkTimerMsg');
+        var pixTimerId=null,pixDeadline=0;
+        function fmtClock(ms){
+          var s=Math.max(0,Math.ceil(ms/1000));
+          var m=Math.floor(s/60),r=s%60;
+          return (m<10?'0':'')+m+':'+(r<10?'0':'')+r;
+        }
+        function stopPixTimer(){
+          if(pixTimerId){ clearInterval(pixTimerId); pixTimerId=null; }
+        }
+        function startPixTimer(){
+          stopPixTimer();
+          timerBox.hidden=false;
+          timerBox.classList.remove('expired');
+          timerLabel.hidden=false;
+          timerMsg.hidden=true;
+          timerClock.textContent='10:00';
+          pixDeadline=Date.now()+10*60*1000;
+          pixTimerId=setInterval(function(){
+            var left=pixDeadline-Date.now();
+            timerClock.textContent=fmtClock(left);
+            if(left<=0){
+              stopPixTimer();
+              timerClock.textContent='00:00';
+              timerBox.classList.add('expired');
+              timerLabel.hidden=true;
+              timerMsg.hidden=false;
+            }
+          },250);
+        }
 
         /* ---------- etapa 5: copiar Pix / recomeçar ---------- */
         document.getElementById('bkCopiar').addEventListener('click',function(){
@@ -2007,6 +2227,8 @@
           }else{ fallbackCopy(); }
         });
         document.getElementById('bkAgain').addEventListener('click',function(){
+          stopPixTimer();
+          timerBox.hidden=true;
           state.services=[]; state.evalSvc=null; state.date=null; state.hora=null; state.loadedDate=null;
           refreshCards(); refreshSelBar();
           evalBox.hidden=true; next1.disabled=true; next2.disabled=true; next3.disabled=true;
@@ -2082,6 +2304,372 @@
 
         renderCal();
         goStep(1);
+      })();
+    </script>
+
+    <script>
+      /* ============================================================
+         ÁREA DA ELIKA — painel da administradora (#admin)
+         A senha é conferida pelo Apps Script: a página envia
+         {acao:'admin_listar', senha} para o MESMO AGENDA_API_URL e
+         nunca guarda a senha no código nem no navegador. As ações
+         usam {acao:'admin_status', senha, linha, status}.
+         ============================================================ */
+      (function(){
+        var API=(typeof AGENDA_API_URL!=='undefined')?AGENDA_API_URL:'';
+        var page=document.getElementById('adminPage');
+        if(!page) return;
+        var openLink=document.getElementById('adminOpenLink');
+        var backBtn=document.getElementById('admBack');
+        var loginView=document.getElementById('admLogin');
+        var panel=document.getElementById('admPanel');
+        var form=document.getElementById('admForm');
+        var senhaInput=document.getElementById('admSenha');
+        var entrarBtn=document.getElementById('admEntrar');
+        var loginStatus=document.getElementById('admLoginStatus');
+        var panelStatus=document.getElementById('admStatus');
+        var resumo=document.getElementById('admResumo');
+        var list=document.getElementById('admList');
+        var empty=document.getElementById('admEmpty');
+        var emptyText=document.getElementById('admEmptyText');
+        var refreshBtn=document.getElementById('admRefresh');
+        var logoutBtn=document.getElementById('admLogout');
+        var filterBtns=[].slice.call(page.querySelectorAll('[data-adm-filter]'));
+        var SEMANA=['dom','seg','ter','qua','qui','sex','sáb'];
+
+        var opened=false;
+        var senha='';
+        var reservas=[];
+        var filtro='pendentes';
+        var cancelLine=null;
+        var busyLine=null;
+        var carregando=false;
+
+        function esc(s){
+          return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+        }
+        function pick(obj,keys){
+          for(var i=0;i<keys.length;i++){
+            if(obj&&obj[keys[i]]!==undefined&&obj[keys[i]]!==null&&obj[keys[i]]!=='') return obj[keys[i]];
+          }
+          return '';
+        }
+        function parseMoney(v){
+          if(typeof v==='number') return v;
+          var s=String(v||'').replace(/R\$\s*/g,'').trim();
+          if(!s) return 0;
+          if(s.indexOf(',')>=0) s=s.replace(/\./g,'').replace(',','.');
+          var n=Number(s);
+          return isNaN(n)?0:n;
+        }
+        function brl(v){ return 'R$ '+parseMoney(v).toFixed(2).replace('.',','); }
+        function normStatus(v){
+          return String(v||'').trim().toUpperCase().replace(/\s+/g,' ');
+        }
+        function statusInfo(status){
+          if(status==='SINAL PAGO') return {label:'Sinal pago',cls:'paid'};
+          if(status==='CANCELADO') return {label:'Cancelada',cls:'cancel'};
+          if(status==='AGUARDANDO SINAL') return {label:'Aguardando sinal',cls:'wait'};
+          return {label:status?status.charAt(0)+status.slice(1).toLowerCase():'Sem status',cls:'other'};
+        }
+        function dataCurta(iso){
+          var m=String(iso||'').match(/^(\d{4})-(\d{2})-(\d{2})/);
+          if(!m) return iso||'Data não informada';
+          var d=new Date(Number(m[1]),Number(m[2])-1,Number(m[3]));
+          return SEMANA[d.getDay()]+', '+m[3]+'/'+m[2];
+        }
+        function telLimpo(v){
+          var d=String(v||'').replace(/\D/g,'');
+          if(!d) return '';
+          if(d.indexOf('55')!==0&&(d.length===10||d.length===11)) d='55'+d;
+          return d;
+        }
+        function normalizar(item){
+          return {
+            linha:pick(item,['linha','line','row','id']),
+            data:String(pick(item,['data','date'])).slice(0,10),
+            hora:String(pick(item,['hora','horario','time'])).slice(0,5),
+            servico:pick(item,['servico','serviço','service']),
+            nome:pick(item,['nome','cliente','name']),
+            telefone:pick(item,['telefone','whatsapp','celular','phone']),
+            sinal:parseMoney(pick(item,['sinal','valorSinal','valor_sinal','valor'])),
+            status:normStatus(pick(item,['status','situacao','situação']))
+          };
+        }
+        function ordenar(a,b){
+          var ka=(a.data||'9999-99-99')+' '+(a.hora||'99:99');
+          var kb=(b.data||'9999-99-99')+' '+(b.hora||'99:99');
+          return ka<kb?-1:(ka>kb?1:0);
+        }
+        function extrairReservas(res){
+          if(Array.isArray(res)) return res;
+          if(!res||typeof res!=='object') return null;
+          var keys=['reservas','agendamentos','itens','lista','dados'];
+          for(var i=0;i<keys.length;i++){
+            if(Array.isArray(res[keys[i]])) return res[keys[i]];
+          }
+          return null;
+        }
+        function erroDeSenha(res){
+          if(!res) return false;
+          var e=String(res.erro||res.error||res.mensagem||res.message||'').toLowerCase();
+          return e.indexOf('senha')>=0||e==='unauthorized'||e==='acesso_negado';
+        }
+        function postAdmin(payload){
+          if(!API) return Promise.reject(new Error('sem_api'));
+          return fetch(API,{
+            method:'POST',
+            headers:{'Content-Type':'text/plain;charset=utf-8'},
+            body:JSON.stringify(payload)
+          }).then(function(r){ return r.text(); }).then(function(txt){
+            try{ return JSON.parse(txt); }
+            catch(e){ throw new Error('resposta_invalida'); }
+          });
+        }
+        function setLoginStatus(msg,cls){
+          loginStatus.textContent=msg||'';
+          loginStatus.className='adm-status'+(cls?' '+cls:'');
+        }
+        function setPanelStatus(msg,cls){
+          panelStatus.textContent=msg||'';
+          panelStatus.className='adm-status'+(cls?' '+cls:'');
+        }
+        function filtradas(){
+          return reservas.filter(function(r){
+            if(filtro==='pendentes') return r.status==='AGUARDANDO SINAL';
+            if(filtro==='confirmadas') return r.status==='SINAL PAGO';
+            return true;
+          });
+        }
+        function atualizarFiltros(){
+          var pend=reservas.filter(function(r){ return r.status==='AGUARDANDO SINAL'; }).length;
+          var conf=reservas.filter(function(r){ return r.status==='SINAL PAGO'; }).length;
+          filterBtns.forEach(function(b){
+            var f=b.getAttribute('data-adm-filter');
+            var on=f===filtro;
+            b.classList.toggle('on',on);
+            b.setAttribute('aria-pressed',on?'true':'false');
+            if(f==='pendentes') b.textContent='Aguardando sinal ('+pend+')';
+            if(f==='confirmadas') b.textContent='Confirmadas ('+conf+')';
+            if(f==='todas') b.textContent='Todas ('+reservas.length+')';
+          });
+          resumo.textContent=pend===1?'Você tem 1 reserva aguardando o sinal.':('Você tem '+pend+' reservas aguardando o sinal.');
+        }
+        function cardHTML(r){
+          var st=statusInfo(r.status);
+          var tel=telLimpo(r.telefone);
+          var wa=tel?('<a href="https://wa.me/'+tel+'" target="_blank" rel="noopener" aria-label="Abrir conversa no WhatsApp com '+esc(r.nome||'a cliente')+'">'+esc(r.telefone)+'</a>'):esc(r.telefone||'—');
+          var html='<article class="adm-card">';
+          html+='<div class="adm-card-top"><div><p class="adm-date">'+esc(dataCurta(r.data))+'</p><p class="adm-time">às '+esc(r.hora||'—')+'</p></div><span class="adm-badge '+st.cls+'">'+esc(st.label)+'</span></div>';
+          html+='<h3 class="adm-service">'+esc(r.servico||'Serviço não informado')+'</h3>';
+          html+='<div class="adm-meta">';
+          html+='<p><span>Cliente</span><strong>'+esc(r.nome||'Nome não informado')+'</strong></p>';
+          html+='<p><span>WhatsApp</span>'+(tel?wa:('<strong>'+wa+'</strong>'))+'</p>';
+          html+='<p><span>Sinal</span><strong>'+brl(r.sinal)+'</strong></p>';
+          html+='</div>';
+          if(r.linha===''||r.linha===null){
+            html+='<p class="adm-status err">Esta reserva veio sem o número da linha, então não dá pra alterar por aqui.</p>';
+          }else if(r.status!=='CANCELADO'){
+            html+='<div class="adm-actions">';
+            if(r.status==='AGUARDANDO SINAL'){
+              html+='<button class="adm-action confirm" type="button" data-adm-action="confirm" data-linha="'+esc(r.linha)+'"'+(String(busyLine)===String(r.linha)?' disabled':'')+'>✓ Confirmar sinal</button>';
+            }
+            if(String(cancelLine)!==String(r.linha)){
+              html+='<button class="adm-action cancel" type="button" data-adm-action="cancel" data-linha="'+esc(r.linha)+'"'+(String(busyLine)===String(r.linha)?' disabled':'')+'>Cancelar reserva</button>';
+            }
+            html+='</div>';
+            if(String(cancelLine)===String(r.linha)){
+              html+='<div class="adm-danger"><p><strong>Cancelar esta reserva?</strong><br>O horário volta a ficar livre para outra cliente.</p><div class="adm-actions"><button class="adm-action yes" type="button" data-adm-action="confirm-cancel" data-linha="'+esc(r.linha)+'"'+(String(busyLine)===String(r.linha)?' disabled':'')+'>Sim, cancelar</button><button class="adm-action no" type="button" data-adm-action="abort-cancel" data-linha="'+esc(r.linha)+'">Voltar</button></div></div>';
+            }
+          }
+          html+='</article>';
+          return html;
+        }
+        function render(){
+          atualizarFiltros();
+          var itens=filtradas();
+          list.innerHTML=itens.map(cardHTML).join('');
+          empty.hidden=itens.length>0;
+          if(!itens.length){
+            if(filtro==='pendentes') emptyText.textContent='Nenhuma cliente está aguardando o sinal agora.';
+            else if(filtro==='confirmadas') emptyText.textContent='Nenhuma reserva confirmada por aqui ainda.';
+            else emptyText.textContent='Nenhuma reserva foi encontrada.';
+          }
+        }
+        function mostrarSkeletons(){
+          list.innerHTML='<div class="adm-skel" aria-hidden="true"></div><div class="adm-skel" aria-hidden="true"></div>';
+          empty.hidden=true;
+        }
+        function aplicarLista(res,msgOk){
+          var arr=extrairReservas(res);
+          if(!arr) throw new Error('sem_lista');
+          reservas=arr.map(normalizar).sort(ordenar);
+          cancelLine=null;
+          busyLine=null;
+          render();
+          if(msgOk) setPanelStatus(msgOk,'ok');
+        }
+        function carregar(msgOk){
+          if(!senha||carregando) return;
+          carregando=true;
+          refreshBtn.disabled=true;
+          setPanelStatus('Carregando as reservas…');
+          mostrarSkeletons();
+          postAdmin({acao:'admin_listar',senha:senha})
+            .then(function(res){
+              if(res&&res.ok===false){
+                if(erroDeSenha(res)){ sair('Senha incorreta. Tente de novo.'); return; }
+                throw new Error('falha');
+              }
+              aplicarLista(res,msgOk||'Reservas atualizadas.');
+            })
+            .catch(function(){
+              list.innerHTML='';
+              empty.hidden=false;
+              emptyText.textContent='Confira a conexão e toque em Atualizar para tentar de novo.';
+              setPanelStatus('Não consegui carregar as reservas agora.','err');
+            })
+            .then(function(){
+              carregando=false;
+              refreshBtn.disabled=false;
+            });
+        }
+        function sair(msg){
+          senha='';
+          reservas=[];
+          cancelLine=null;
+          busyLine=null;
+          senhaInput.value='';
+          panel.hidden=true;
+          loginView.hidden=false;
+          list.innerHTML='';
+          setPanelStatus('');
+          if(msg) setLoginStatus(msg,'err');
+        }
+        function mudarStatus(r,status){
+          if(!r||busyLine!==null) return;
+          busyLine=r.linha;
+          render();
+          setPanelStatus(status==='SINAL PAGO'?'Confirmando o sinal…':'Cancelando a reserva…');
+          postAdmin({acao:'admin_status',senha:senha,linha:r.linha,status:status})
+            .then(function(res){
+              if(res&&res.ok===false){
+                if(erroDeSenha(res)){ sair('Senha incorreta. Tente de novo.'); return; }
+                throw new Error('falha');
+              }
+              busyLine=null;
+              cancelLine=null;
+              carregar(status==='SINAL PAGO'?'Pronto: sinal confirmado.':'Pronto: reserva cancelada.');
+            })
+            .catch(function(){
+              busyLine=null;
+              render();
+              setPanelStatus('Não consegui salvar essa alteração agora. Tente de novo.','err');
+            });
+        }
+        form.addEventListener('submit',function(e){
+          e.preventDefault();
+          var digitada=senhaInput.value;
+          if(!digitada){ setLoginStatus('Digite a senha para entrar.','err'); senhaInput.focus(); return; }
+          entrarBtn.disabled=true;
+          entrarBtn.textContent='Entrando…';
+          setLoginStatus('Conferindo a senha…');
+          senha=digitada;
+          postAdmin({acao:'admin_listar',senha:senha})
+            .then(function(res){
+              if(res&&res.ok===false){
+                senha='';
+                if(erroDeSenha(res)) setLoginStatus('Senha incorreta. Tente de novo.','err');
+                else setLoginStatus('Não consegui entrar agora. Tente de novo em instantes.','err');
+                return;
+              }
+              var arr=extrairReservas(res);
+              if(!arr){
+                senha='';
+                setLoginStatus('Não consegui carregar as reservas agora. Tente de novo em instantes.','err');
+                return;
+              }
+              reservas=arr.map(normalizar).sort(ordenar);
+              setLoginStatus('');
+              loginView.hidden=true;
+              panel.hidden=false;
+              render();
+              setPanelStatus('Reservas carregadas.','ok');
+              page.scrollTo(0,0);
+            })
+            .catch(function(){
+              senha='';
+              setLoginStatus('Não consegui entrar agora. Confira a conexão e tente de novo.','err');
+            })
+            .then(function(){
+              entrarBtn.disabled=false;
+              entrarBtn.textContent='Entrar';
+            });
+        });
+        filterBtns.forEach(function(b){
+          b.addEventListener('click',function(){
+            filtro=b.getAttribute('data-adm-filter');
+            cancelLine=null;
+            render();
+            setPanelStatus('');
+          });
+        });
+        list.addEventListener('click',function(e){
+          var b=e.target&&e.target.closest?e.target.closest('[data-adm-action]'):null;
+          if(!b||b.disabled) return;
+          var linha=b.getAttribute('data-linha');
+          var r=null;
+          reservas.forEach(function(x){ if(String(x.linha)===String(linha)) r=x; });
+          if(!r) return;
+          var action=b.getAttribute('data-adm-action');
+          if(action==='confirm') mudarStatus(r,'SINAL PAGO');
+          else if(action==='cancel'){ cancelLine=r.linha; render(); }
+          else if(action==='abort-cancel'){ cancelLine=null; render(); }
+          else if(action==='confirm-cancel') mudarStatus(r,'CANCELADO');
+        });
+        refreshBtn.addEventListener('click',function(){ carregar('Reservas atualizadas.'); });
+        logoutBtn.addEventListener('click',function(){ sair(''); senhaInput.focus(); });
+
+        function openAdmin(push){
+          if(opened) return;
+          opened=true;
+          page.hidden=false;
+          document.body.style.overflow='hidden';
+          if(push&&window.location.hash!=='#admin'){
+            try{ history.pushState(null,'','#admin'); }catch(e){}
+          }
+          var alvo=panel.hidden?senhaInput:backBtn;
+          if(alvo) alvo.focus({preventScroll:true});
+        }
+        function hideAdmin(){
+          opened=false;
+          page.hidden=true;
+          document.body.style.overflow='';
+        }
+        function closeAdmin(){
+          hideAdmin();
+          if(window.location.hash==='#admin'){
+            try{ history.back(); }catch(e){}
+          }
+        }
+        if(openLink){
+          openLink.addEventListener('click',function(e){
+            e.preventDefault();
+            openAdmin(true);
+          });
+        }
+        backBtn.addEventListener('click',closeAdmin);
+        document.addEventListener('keydown',function(e){
+          if((e.key==='Escape'||e.keyCode===27)&&opened) closeAdmin();
+        });
+        window.addEventListener('popstate',function(){
+          if(window.location.hash==='#admin') openAdmin(false);
+          else if(opened) hideAdmin();
+        });
+        window.addEventListener('hashchange',function(){
+          if(window.location.hash==='#admin') openAdmin(false);
+        });
+        if(window.location.hash==='#admin') openAdmin(false);
       })();
     </script>
   </body>
